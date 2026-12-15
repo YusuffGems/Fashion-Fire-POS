@@ -1,9 +1,5 @@
 {
-  "/_not-found/page": "app/_not-found/page.js",
   "/page": "app/page.js",
-  "/stock/page": "app/stock/page.js",
-  "/api/bootstrap/route": "app/api/bootstrap/route.js",
-  "/sales/page": "app/sales/page.js",
-  "/category-stock/page": "app/category-stock/page.js",
-  "/reports/page": "app/reports/page.js"
+  "/reports/page": "app/reports/page.js",
+  "/api/bootstrap/route": "app/api/bootstrap/route.js"
 }
