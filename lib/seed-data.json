@@ -1,0 +1,1395 @@
+{
+ "categories": [
+  {
+   "name": "Jeans Pants",
+   "sort": 1,
+   "sizes": [
+    "28",
+    "30",
+    "32",
+    "34",
+    "36",
+    "38",
+    "40",
+    "42",
+    "44"
+   ],
+   "products": [
+    "Jeans Pant"
+   ],
+   "sleeveSplit": false
+  },
+  {
+   "name": "Formal Pants",
+   "sort": 2,
+   "sizes": [
+    "28",
+    "30",
+    "32",
+    "34",
+    "36",
+    "38",
+    "40",
+    "42",
+    "44"
+   ],
+   "products": [
+    "Formal Pant"
+   ],
+   "sleeveSplit": false
+  },
+  {
+   "name": "Jean Half Shorts",
+   "sort": 3,
+   "sizes": [
+    "28",
+    "30",
+    "32",
+    "34",
+    "36",
+    "38",
+    "40"
+   ],
+   "products": [
+    "Jean Half Shorts"
+   ],
+   "sleeveSplit": false
+  },
+  {
+   "name": "Track Pants (Men Lower)",
+   "sort": 4,
+   "sizes": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "products": [
+    "Men Lower / Track Pant"
+   ],
+   "sleeveSplit": false
+  },
+  {
+   "name": "Polo Fit - Pants",
+   "sort": 5,
+   "sizes": [
+    "28",
+    "30",
+    "32",
+    "34",
+    "36",
+    "38",
+    "40"
+   ],
+   "products": [
+    "Polo Fit - Pants"
+   ],
+   "sleeveSplit": false
+  },
+  {
+   "name": "Casual Shirts",
+   "sort": 6,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL",
+    "XXXXL"
+   ],
+   "products": [
+    "Casual Shirt"
+   ],
+   "sleeveSplit": true
+  },
+  {
+   "name": "Formal Shirts",
+   "sort": 7,
+   "sizes": [
+    "36",
+    "38",
+    "40",
+    "42",
+    "44"
+   ],
+   "products": [
+    "Duke Gold Shirt (Without Box)",
+    "Duke Gold Shirt (With Box)",
+    "GL Shirt"
+   ],
+   "sleeveSplit": true
+  },
+  {
+   "name": "Veshti",
+   "sort": 8,
+   "sizes": [
+    "Free Size"
+   ],
+   "products": [
+    "Ramjayam Gold Border",
+    "Ramjayam Colour Border",
+    "Kalyaan Colour Border",
+    "Ottiko Kattuko"
+   ],
+   "sleeveSplit": false
+  },
+  {
+   "name": "Inners",
+   "sort": 9,
+   "sizes": [
+    "75",
+    "80",
+    "85",
+    "90",
+    "95",
+    "100"
+   ],
+   "products": [
+    "ABC / Cut Brief",
+    "ABC / Boxer",
+    "Poomer / Cut Brief",
+    "Poomer / Boxer",
+    "Poomer Cut Banian / RN",
+    "Poomer Hand Banian / RNS",
+    "ABC / Cut Banian / RN",
+    "ABC / Hand Banian / RNS"
+   ],
+   "sleeveSplit": false
+  },
+  {
+   "name": "Linen pants",
+   "sort": 10,
+   "sizes": [
+    "28",
+    "30",
+    "32",
+    "34",
+    "36",
+    "38",
+    "40"
+   ],
+   "products": [
+    "Linen pant"
+   ],
+   "sleeveSplit": false
+  },
+  {
+   "name": "Bagi pants",
+   "sort": 11,
+   "sizes": [
+    "28",
+    "30",
+    "32",
+    "34",
+    "36",
+    "38",
+    "40"
+   ],
+   "products": [
+    "Bagi pant",
+    "Bagi pant / 6 Pocket"
+   ],
+   "sleeveSplit": false
+  },
+  {
+   "name": "Jogger pants",
+   "sort": 12,
+   "sizes": [
+    "28",
+    "30",
+    "32",
+    "34",
+    "36",
+    "38",
+    "40"
+   ],
+   "products": [
+    "Jogger pants"
+   ],
+   "sleeveSplit": false
+  }
+ ],
+ "lists": {
+  "sleeve": [
+   "Half Sleeve",
+   "Full Sleeve",
+   "Not Applicable"
+  ],
+  "payment": [
+   "Cash",
+   "UPI / GPay",
+   "Card",
+   "Credit (Pending)"
+  ],
+  "expense": [
+   "Shop Rent",
+   "Electricity (EB)",
+   "Staff Salary",
+   "Tea / Snacks",
+   "Transport / Auto",
+   "Carry Bags / Covers",
+   "Shop Maintenance",
+   "Phone / Internet",
+   "Stationery",
+   "Others"
+  ]
+ },
+ "stock": [
+  {
+   "date": "2026-10-15",
+   "category": "Jeans Pants",
+   "product": "Jeans Pant",
+   "size": "28",
+   "sleeve": "",
+   "colour": "",
+   "qty": 51,
+   "purchasePrice": 410,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Jeans Pants",
+   "product": "Jeans Pant",
+   "size": "30",
+   "sleeve": "",
+   "colour": "",
+   "qty": 71,
+   "purchasePrice": 410,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Jeans Pants",
+   "product": "Jeans Pant",
+   "size": "32",
+   "sleeve": "",
+   "colour": "",
+   "qty": 39,
+   "purchasePrice": 410,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Jeans Pants",
+   "product": "Jeans Pant",
+   "size": "34",
+   "sleeve": "",
+   "colour": "",
+   "qty": 39,
+   "purchasePrice": 410,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Jeans Pants",
+   "product": "Jeans Pant",
+   "size": "36",
+   "sleeve": "",
+   "colour": "",
+   "qty": 65,
+   "purchasePrice": 410,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Jeans Pants",
+   "product": "Jeans Pant",
+   "size": "38",
+   "sleeve": "",
+   "colour": "",
+   "qty": 35,
+   "purchasePrice": 410,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Jeans Pants",
+   "product": "Jeans Pant",
+   "size": "40",
+   "sleeve": "",
+   "colour": "",
+   "qty": 45,
+   "purchasePrice": 410,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Jeans Pants",
+   "product": "Jeans Pant",
+   "size": "42",
+   "sleeve": "",
+   "colour": "",
+   "qty": 4,
+   "purchasePrice": 410,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Formal Pants",
+   "product": "Formal Pant",
+   "size": "28",
+   "sleeve": "",
+   "colour": "",
+   "qty": 9,
+   "purchasePrice": 290,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Formal Pants",
+   "product": "Formal Pant",
+   "size": "30",
+   "sleeve": "",
+   "colour": "",
+   "qty": 9,
+   "purchasePrice": 290,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Formal Pants",
+   "product": "Formal Pant",
+   "size": "32",
+   "sleeve": "",
+   "colour": "",
+   "qty": 22,
+   "purchasePrice": 290,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Formal Pants",
+   "product": "Formal Pant",
+   "size": "34",
+   "sleeve": "",
+   "colour": "",
+   "qty": 4,
+   "purchasePrice": 290,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Formal Pants",
+   "product": "Formal Pant",
+   "size": "36",
+   "sleeve": "",
+   "colour": "",
+   "qty": 15,
+   "purchasePrice": 290,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Formal Pants",
+   "product": "Formal Pant",
+   "size": "38",
+   "sleeve": "",
+   "colour": "",
+   "qty": 19,
+   "purchasePrice": 290,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Formal Pants",
+   "product": "Formal Pant",
+   "size": "40",
+   "sleeve": "",
+   "colour": "",
+   "qty": 10,
+   "purchasePrice": 290,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Formal Pants",
+   "product": "Formal Pant",
+   "size": "42",
+   "sleeve": "",
+   "colour": "",
+   "qty": 1,
+   "purchasePrice": 290,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Jean Half Shorts",
+   "product": "Jean Half Shorts",
+   "size": "28",
+   "sleeve": "",
+   "colour": "",
+   "qty": 2,
+   "purchasePrice": 125,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Jean Half Shorts",
+   "product": "Jean Half Shorts",
+   "size": "30",
+   "sleeve": "",
+   "colour": "",
+   "qty": 1,
+   "purchasePrice": 125,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Jean Half Shorts",
+   "product": "Jean Half Shorts",
+   "size": "32",
+   "sleeve": "",
+   "colour": "",
+   "qty": 6,
+   "purchasePrice": 125,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Jean Half Shorts",
+   "product": "Jean Half Shorts",
+   "size": "34",
+   "sleeve": "",
+   "colour": "",
+   "qty": 2,
+   "purchasePrice": 125,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Jean Half Shorts",
+   "product": "Jean Half Shorts",
+   "size": "36",
+   "sleeve": "",
+   "colour": "",
+   "qty": 3,
+   "purchasePrice": 125,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Track Pants (Men Lower)",
+   "product": "Men Lower / Track Pant",
+   "size": "M",
+   "sleeve": "",
+   "colour": "",
+   "qty": 6,
+   "purchasePrice": 140,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Track Pants (Men Lower)",
+   "product": "Men Lower / Track Pant",
+   "size": "L",
+   "sleeve": "",
+   "colour": "",
+   "qty": 4,
+   "purchasePrice": 140,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Track Pants (Men Lower)",
+   "product": "Men Lower / Track Pant",
+   "size": "XL",
+   "sleeve": "",
+   "colour": "",
+   "qty": 5,
+   "purchasePrice": 140,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Track Pants (Men Lower)",
+   "product": "Men Lower / Track Pant",
+   "size": "XXL",
+   "sleeve": "",
+   "colour": "",
+   "qty": 1,
+   "purchasePrice": 140,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Polo Fit - Pants",
+   "product": "Polo Fit - Pants",
+   "size": "28",
+   "sleeve": "",
+   "colour": "",
+   "qty": 20,
+   "purchasePrice": 320,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Polo Fit - Pants",
+   "product": "Polo Fit - Pants",
+   "size": "30",
+   "sleeve": "",
+   "colour": "",
+   "qty": 25,
+   "purchasePrice": 320,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Polo Fit - Pants",
+   "product": "Polo Fit - Pants",
+   "size": "32",
+   "sleeve": "",
+   "colour": "",
+   "qty": 17,
+   "purchasePrice": 320,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Polo Fit - Pants",
+   "product": "Polo Fit - Pants",
+   "size": "34",
+   "sleeve": "",
+   "colour": "",
+   "qty": 20,
+   "purchasePrice": 320,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Polo Fit - Pants",
+   "product": "Polo Fit - Pants",
+   "size": "36",
+   "sleeve": "",
+   "colour": "",
+   "qty": 18,
+   "purchasePrice": 320,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Polo Fit - Pants",
+   "product": "Polo Fit - Pants",
+   "size": "38",
+   "sleeve": "",
+   "colour": "",
+   "qty": 15,
+   "purchasePrice": 320,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Polo Fit - Pants",
+   "product": "Polo Fit - Pants",
+   "size": "40",
+   "sleeve": "",
+   "colour": "",
+   "qty": 18,
+   "purchasePrice": 320,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Casual Shirts",
+   "product": "Casual Shirt",
+   "size": "S",
+   "sleeve": "",
+   "colour": "",
+   "qty": 21,
+   "purchasePrice": 315,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Casual Shirts",
+   "product": "Casual Shirt",
+   "size": "M",
+   "sleeve": "",
+   "colour": "",
+   "qty": 97,
+   "purchasePrice": 315,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Casual Shirts",
+   "product": "Casual Shirt",
+   "size": "L",
+   "sleeve": "",
+   "colour": "",
+   "qty": 113,
+   "purchasePrice": 315,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Casual Shirts",
+   "product": "Casual Shirt",
+   "size": "XL",
+   "sleeve": "",
+   "colour": "",
+   "qty": 101,
+   "purchasePrice": 315,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Casual Shirts",
+   "product": "Casual Shirt",
+   "size": "XXL",
+   "sleeve": "",
+   "colour": "",
+   "qty": 28,
+   "purchasePrice": 315,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Casual Shirts",
+   "product": "Casual Shirt",
+   "size": "XXXL",
+   "sleeve": "",
+   "colour": "",
+   "qty": 12,
+   "purchasePrice": 315,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Casual Shirts",
+   "product": "Casual Shirt",
+   "size": "XXXXL",
+   "sleeve": "",
+   "colour": "",
+   "qty": 10,
+   "purchasePrice": 315,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Formal Shirts",
+   "product": "Duke Gold Shirt (Without Box)",
+   "size": "38",
+   "sleeve": "Half Sleeve",
+   "colour": "",
+   "qty": 3,
+   "purchasePrice": 290,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Formal Shirts",
+   "product": "Duke Gold Shirt (Without Box)",
+   "size": "38",
+   "sleeve": "Full Sleeve",
+   "colour": "",
+   "qty": 3,
+   "purchasePrice": 290,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Formal Shirts",
+   "product": "Duke Gold Shirt (Without Box)",
+   "size": "40",
+   "sleeve": "Half Sleeve",
+   "colour": "",
+   "qty": 1,
+   "purchasePrice": 290,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Formal Shirts",
+   "product": "Duke Gold Shirt (Without Box)",
+   "size": "40",
+   "sleeve": "Full Sleeve",
+   "colour": "",
+   "qty": 2,
+   "purchasePrice": 290,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Formal Shirts",
+   "product": "Duke Gold Shirt (Without Box)",
+   "size": "44",
+   "sleeve": "Full Sleeve",
+   "colour": "",
+   "qty": 1,
+   "purchasePrice": 290,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Formal Shirts",
+   "product": "Duke Gold Shirt (With Box)",
+   "size": "38",
+   "sleeve": "Full Sleeve",
+   "colour": "",
+   "qty": 11,
+   "purchasePrice": 290,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Formal Shirts",
+   "product": "Duke Gold Shirt (With Box)",
+   "size": "40",
+   "sleeve": "Full Sleeve",
+   "colour": "",
+   "qty": 5,
+   "purchasePrice": 290,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Formal Shirts",
+   "product": "Duke Gold Shirt (With Box)",
+   "size": "42",
+   "sleeve": "Half Sleeve",
+   "colour": "",
+   "qty": 1,
+   "purchasePrice": 290,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Formal Shirts",
+   "product": "Duke Gold Shirt (With Box)",
+   "size": "42",
+   "sleeve": "Full Sleeve",
+   "colour": "",
+   "qty": 5,
+   "purchasePrice": 290,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Formal Shirts",
+   "product": "GL Shirt",
+   "size": "36",
+   "sleeve": "Half Sleeve",
+   "colour": "",
+   "qty": 2,
+   "purchasePrice": 290,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Formal Shirts",
+   "product": "GL Shirt",
+   "size": "36",
+   "sleeve": "Full Sleeve",
+   "colour": "",
+   "qty": 2,
+   "purchasePrice": 175,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Formal Shirts",
+   "product": "GL Shirt",
+   "size": "38",
+   "sleeve": "Half Sleeve",
+   "colour": "",
+   "qty": 4,
+   "purchasePrice": 175,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Formal Shirts",
+   "product": "GL Shirt",
+   "size": "38",
+   "sleeve": "Full Sleeve",
+   "colour": "",
+   "qty": 7,
+   "purchasePrice": 175,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Formal Shirts",
+   "product": "GL Shirt",
+   "size": "40",
+   "sleeve": "Half Sleeve",
+   "colour": "",
+   "qty": 8,
+   "purchasePrice": 175,
+   "salePrice": 0,
+   "remarks": "Listed twice in source note (40 Half Sleeve 8 pcs) — check if one should be Full Sleeve"
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Formal Shirts",
+   "product": "GL Shirt",
+   "size": "40",
+   "sleeve": "Half Sleeve",
+   "colour": "",
+   "qty": 8,
+   "purchasePrice": 175,
+   "salePrice": 0,
+   "remarks": "Listed twice in source note (40 Half Sleeve 8 pcs) — check if one should be Full Sleeve"
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Formal Shirts",
+   "product": "GL Shirt",
+   "size": "42",
+   "sleeve": "Half Sleeve",
+   "colour": "",
+   "qty": 7,
+   "purchasePrice": 175,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Formal Shirts",
+   "product": "GL Shirt",
+   "size": "42",
+   "sleeve": "Full Sleeve",
+   "colour": "",
+   "qty": 5,
+   "purchasePrice": 175,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Formal Shirts",
+   "product": "GL Shirt",
+   "size": "44",
+   "sleeve": "Half Sleeve",
+   "colour": "",
+   "qty": 2,
+   "purchasePrice": 175,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Formal Shirts",
+   "product": "GL Shirt",
+   "size": "44",
+   "sleeve": "Full Sleeve",
+   "colour": "",
+   "qty": 3,
+   "purchasePrice": 175,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Veshti",
+   "product": "Ramjayam Gold Border",
+   "size": "Free Size",
+   "sleeve": "Not Applicable",
+   "colour": "",
+   "qty": 3,
+   "purchasePrice": 125,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Veshti",
+   "product": "Ramjayam Colour Border",
+   "size": "Free Size",
+   "sleeve": "Not Applicable",
+   "colour": "",
+   "qty": 3,
+   "purchasePrice": 125,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Veshti",
+   "product": "Kalyaan Colour Border",
+   "size": "Free Size",
+   "sleeve": "Not Applicable",
+   "colour": "",
+   "qty": 6,
+   "purchasePrice": 125,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Veshti",
+   "product": "Ottiko Kattuko",
+   "size": "Free Size",
+   "sleeve": "Not Applicable",
+   "colour": "",
+   "qty": 6,
+   "purchasePrice": 225,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Inners",
+   "product": "ABC / Cut Brief",
+   "size": "95",
+   "sleeve": "",
+   "colour": "",
+   "qty": 9,
+   "purchasePrice": 0,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Inners",
+   "product": "ABC / Cut Brief",
+   "size": "100",
+   "sleeve": "",
+   "colour": "",
+   "qty": 6,
+   "purchasePrice": 0,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Inners",
+   "product": "ABC / Boxer",
+   "size": "80",
+   "sleeve": "",
+   "colour": "",
+   "qty": 12,
+   "purchasePrice": 0,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Inners",
+   "product": "ABC / Boxer",
+   "size": "95",
+   "sleeve": "",
+   "colour": "",
+   "qty": 15,
+   "purchasePrice": 0,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Inners",
+   "product": "Poomer / Cut Brief",
+   "size": "75",
+   "sleeve": "",
+   "colour": "",
+   "qty": 19,
+   "purchasePrice": 0,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Inners",
+   "product": "Poomer / Cut Brief",
+   "size": "95",
+   "sleeve": "",
+   "colour": "",
+   "qty": 6,
+   "purchasePrice": 0,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Inners",
+   "product": "Poomer / Cut Brief",
+   "size": "100",
+   "sleeve": "",
+   "colour": "",
+   "qty": 22,
+   "purchasePrice": 0,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Inners",
+   "product": "Poomer / Boxer",
+   "size": "80",
+   "sleeve": "",
+   "colour": "",
+   "qty": 1,
+   "purchasePrice": 0,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Inners",
+   "product": "Poomer / Boxer",
+   "size": "95",
+   "sleeve": "",
+   "colour": "",
+   "qty": 1,
+   "purchasePrice": 0,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Inners",
+   "product": "Poomer Cut Banian / RN",
+   "size": "75",
+   "sleeve": "",
+   "colour": "",
+   "qty": 13,
+   "purchasePrice": 0,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Inners",
+   "product": "Poomer Hand Banian / RNS",
+   "size": "80",
+   "sleeve": "",
+   "colour": "",
+   "qty": 18,
+   "purchasePrice": 0,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Inners",
+   "product": "Poomer Hand Banian / RNS",
+   "size": "95",
+   "sleeve": "",
+   "colour": "",
+   "qty": 6,
+   "purchasePrice": 0,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Inners",
+   "product": "Poomer Hand Banian / RNS",
+   "size": "100",
+   "sleeve": "",
+   "colour": "",
+   "qty": 6,
+   "purchasePrice": 0,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Inners",
+   "product": "ABC / Cut Banian / RN",
+   "size": "80",
+   "sleeve": "",
+   "colour": "",
+   "qty": 6,
+   "purchasePrice": 0,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Inners",
+   "product": "ABC / Cut Banian / RN",
+   "size": "85",
+   "sleeve": "",
+   "colour": "",
+   "qty": 1,
+   "purchasePrice": 0,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Inners",
+   "product": "ABC / Cut Banian / RN",
+   "size": "90",
+   "sleeve": "",
+   "colour": "",
+   "qty": 4,
+   "purchasePrice": 0,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Inners",
+   "product": "ABC / Cut Banian / RN",
+   "size": "95",
+   "sleeve": "",
+   "colour": "",
+   "qty": 8,
+   "purchasePrice": 0,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Inners",
+   "product": "ABC / Cut Banian / RN",
+   "size": "100",
+   "sleeve": "",
+   "colour": "",
+   "qty": 5,
+   "purchasePrice": 0,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Linen pants",
+   "product": "Linen pant",
+   "size": "28",
+   "sleeve": "",
+   "colour": "",
+   "qty": 2,
+   "purchasePrice": 375,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Linen pants",
+   "product": "Linen pant",
+   "size": "30",
+   "sleeve": "",
+   "colour": "",
+   "qty": 9,
+   "purchasePrice": 375,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Linen pants",
+   "product": "Linen pant",
+   "size": "32",
+   "sleeve": "",
+   "colour": "",
+   "qty": 6,
+   "purchasePrice": 375,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Linen pants",
+   "product": "Linen pant",
+   "size": "34",
+   "sleeve": "",
+   "colour": "",
+   "qty": 10,
+   "purchasePrice": 375,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Linen pants",
+   "product": "Linen pant",
+   "size": "36",
+   "sleeve": "",
+   "colour": "",
+   "qty": 8,
+   "purchasePrice": 375,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Bagi pants",
+   "product": "Bagi pant",
+   "size": "28",
+   "sleeve": "",
+   "colour": "",
+   "qty": 2,
+   "purchasePrice": 390,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Bagi pants",
+   "product": "Bagi pant",
+   "size": "30",
+   "sleeve": "",
+   "colour": "",
+   "qty": 7,
+   "purchasePrice": 390,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Bagi pants",
+   "product": "Bagi pant",
+   "size": "32",
+   "sleeve": "",
+   "colour": "",
+   "qty": 6,
+   "purchasePrice": 390,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Bagi pants",
+   "product": "Bagi pant",
+   "size": "34",
+   "sleeve": "",
+   "colour": "",
+   "qty": 3,
+   "purchasePrice": 390,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Bagi pants",
+   "product": "Bagi pant",
+   "size": "36",
+   "sleeve": "",
+   "colour": "",
+   "qty": 2,
+   "purchasePrice": 390,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Bagi pants",
+   "product": "Bagi pant / 6 Pocket",
+   "size": "34",
+   "sleeve": "",
+   "colour": "",
+   "qty": 1,
+   "purchasePrice": 390,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Jogger pants",
+   "product": "Jogger pants",
+   "size": "30",
+   "sleeve": "",
+   "colour": "",
+   "qty": 2,
+   "purchasePrice": 410,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Jogger pants",
+   "product": "Jogger pants",
+   "size": "32",
+   "sleeve": "",
+   "colour": "",
+   "qty": 1,
+   "purchasePrice": 410,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Jogger pants",
+   "product": "Jogger pants",
+   "size": "34",
+   "sleeve": "",
+   "colour": "",
+   "qty": 1,
+   "purchasePrice": 410,
+   "salePrice": 0,
+   "remarks": ""
+  },
+  {
+   "date": "2026-10-15",
+   "category": "Jogger pants",
+   "product": "Jogger pants",
+   "size": "36",
+   "sleeve": "",
+   "colour": "",
+   "qty": 3,
+   "purchasePrice": 410,
+   "salePrice": 0,
+   "remarks": ""
+  }
+ ],
+ "sales": [
+  {
+   "date": "2026-10-23",
+   "billNo": 1,
+   "customer": "",
+   "category": "Jeans Pants",
+   "product": "Jeans Pant",
+   "size": "30",
+   "sleeve": "Not Applicable",
+   "qty": 1,
+   "price": 550,
+   "paymentMode": "Cash",
+   "remarks": ""
+  }
+ ]
+}
