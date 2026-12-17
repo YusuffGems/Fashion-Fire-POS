@@ -29,18 +29,6 @@
       "static/chunks/_app-pages-browser_node_modules_xlsx_xlsx_mjs.js"
     ]
   },
-  "lib\\reportShare.ts -> jspdf": {
-    "id": "lib\\reportShare.ts -> jspdf",
-    "files": [
-      "static/chunks/_app-pages-browser_node_modules_jspdf_dist_jspdf_es_min_js.js"
-    ]
-  },
-  "lib\\reportShare.ts -> jspdf-autotable": {
-    "id": "lib\\reportShare.ts -> jspdf-autotable",
-    "files": [
-      "static/chunks/_app-pages-browser_node_modules_jspdf-autotable_dist_jspdf_plugin_autotable_js.js"
-    ]
-  },
   "node_modules\\jspdf\\dist\\jspdf.es.min.js -> canvg": {
     "id": "node_modules\\jspdf\\dist\\jspdf.es.min.js -> canvg",
     "files": [

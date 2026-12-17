@@ -1,3 +1,11 @@
 node_modules
 .env*
 .data/
+node_modules/
+.next/
+.env*
+.data/
+node_modules/
+.next/
+.env*
+.data/
