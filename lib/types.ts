@@ -49,6 +49,7 @@ export interface StockItem {
   colour: string;
   qty: number;
   purchasePrice: number;
+  mrp?: number;
   salePrice: number;
   remarks: string;
 }

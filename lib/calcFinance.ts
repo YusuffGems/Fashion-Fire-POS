@@ -3,10 +3,24 @@ import { addMonths, daysInMonth, fromISO, fyStart, monthKey, toISO } from "./for
 import { categories, costFor, LOW_STOCK_THRESHOLD, stockLines } from "./calcStock";
 
 export const saleAmount = (s: Sale) => (Number(s.qty) || 0) * (Number(s.price) || 0);
+
 export function saleCost(d: AppData, s: Sale) {
-  const c = s.costPerPc ?? costFor(d, s.category, s.product, s.size);
+  const matchedStock = d.stock.find(
+    (st) =>
+      st.category === s.category &&
+      st.product === s.product &&
+      (!s.size || !st.size || st.size === s.size)
+  );
+  const saleMrp = Number(s.mrpPrice ?? (s as { mrp?: number }).mrp ?? 0);
+  const stockMrp = Number(matchedStock?.mrp ?? 0);
+  const mrp = saleMrp > 0 ? saleMrp : stockMrp;
+  const c =
+    mrp > 0
+      ? mrp / 2
+      : s.costPerPc ?? costFor(d, s.category, s.product, s.size);
   return (Number(s.qty) || 0) * c;
 }
+
 export const saleProfit = (d: AppData, s: Sale) => saleAmount(s) - saleCost(d, s);
 
 export interface CategoryTotal {
