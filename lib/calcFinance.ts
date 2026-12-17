@@ -4,6 +4,8 @@ import { categories, costFor, LOW_STOCK_THRESHOLD, stockLines } from "./calcStoc
 
 export const saleAmount = (s: Sale) => (Number(s.qty) || 0) * (Number(s.price) || 0);
 
+const SKIP_HALF_MRP_REGEX = /baniyan|banian|inner|trunk|brief|vest|underwear|socks|boxer/i;
+
 function buildStockLookup(stock: WithId<StockItem>[]) {
   const byExact = new Map<string, WithId<StockItem>>();
   const byProduct = new Map<string, WithId<StockItem>>();
@@ -26,17 +28,35 @@ function findMatchedStock(
   );
 }
 
-export function saleCost(d: AppData, s: Sale) {
-  const lookup = buildStockLookup(d.stock);
+function getUnitCost(
+  d: AppData,
+  lookup: ReturnType<typeof buildStockLookup>,
+  s: Sale
+): { mrp: number; costPerPc: number } {
   const matchedStock = findMatchedStock(lookup, s);
   const saleMrp = Number(s.mrpPrice ?? (s as { mrp?: number }).mrp ?? 0);
   const stockMrp = Number(matchedStock?.mrp ?? 0);
   const mrp = saleMrp > 0 ? saleMrp : stockMrp;
-  const c =
-    mrp > 0
-      ? mrp / 2
-      : s.costPerPc ?? costFor(d, s.category, s.product, s.size);
-  return (Number(s.qty) || 0) * c;
+
+  const isInnerwear =
+    SKIP_HALF_MRP_REGEX.test(s.category) || SKIP_HALF_MRP_REGEX.test(s.product);
+
+  const actualCost = Number(
+    s.costPerPc ??
+      (matchedStock as { purchasePrice?: number } | undefined)?.purchasePrice ??
+      costFor(d, s.category, s.product, s.size)
+  );
+
+  // Innerwear uses actual purchase cost; regular wear uses MRP / 2
+  const costPerPc = !isInnerwear && mrp > 0 ? mrp / 2 : actualCost;
+
+  return { mrp, costPerPc };
+}
+
+export function saleCost(d: AppData, s: Sale) {
+  const lookup = buildStockLookup(d.stock);
+  const { costPerPc } = getUnitCost(d, lookup, s);
+  return (Number(s.qty) || 0) * costPerPc;
 }
 
 export const saleProfit = (d: AppData, s: Sale) => saleAmount(s) - saleCost(d, s);
@@ -265,14 +285,7 @@ export function productProfitRows(
   >();
 
   for (const s of ss) {
-    const matchedStock = findMatchedStock(lookup, s);
-    const saleMrp = Number(s.mrpPrice ?? (s as { mrp?: number }).mrp ?? 0);
-    const stockMrp = Number(matchedStock?.mrp ?? 0);
-    const mrp = saleMrp > 0 ? saleMrp : stockMrp;
-    const costPerPc =
-      mrp > 0
-        ? mrp / 2
-        : Number(s.costPerPc ?? costFor(d, s.category, s.product, s.size));
+    const { mrp, costPerPc } = getUnitCost(d, lookup, s);
 
     const qty = Number(s.qty) || 0;
     const lineSales = saleAmount(s);

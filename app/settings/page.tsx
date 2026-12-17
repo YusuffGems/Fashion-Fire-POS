@@ -9,6 +9,7 @@ import { Field, Input } from "@/components/ui/Field";
 import { useToast } from "@/components/ui/Toast";
 import { ChipEditor } from "@/components/settings/ChipEditor";
 import { Backup } from "@/components/settings/Backup";
+import { StorageUsageCard } from "@/components/settings/StorageUsageCard";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { api, useData } from "@/lib/api";
 import { categories } from "@/lib/calc";
@@ -334,7 +335,8 @@ function Settings({ data }: { data: AppData }) {
           <p className="mt-2 text-xs text-zinc-500">Keep a backup every week. Excel opens in WPS / Excel / Google Sheets.</p>
         </Card>
 
-        
+        <StorageUsageCard data={data} />
+
         {/* Firebase Cloud Connection Status & Setup Guide */}
         <Card
           title="Firebase Firestore Backend Status"

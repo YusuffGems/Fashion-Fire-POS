@@ -1,8 +1,11 @@
 {
+  "/_not-found/page": "app/_not-found/page.js",
   "/page": "app/page.js",
+  "/stock/page": "app/stock/page.js",
   "/sales/page": "app/sales/page.js",
   "/settings/page": "app/settings/page.js",
   "/reports/page": "app/reports/page.js",
-  "/stock/page": "app/stock/page.js",
+  "/api/bootstrap/route": "app/api/bootstrap/route.js",
+  "/insights/page": "app/insights/page.js",
   "/manifest.webmanifest/route": "app/manifest.webmanifest/route.js"
 }
