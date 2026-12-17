@@ -1,16 +1,34 @@
-import type { AppData, PartyBill, PartyPayment, Sale, WithId } from "./types";
+import type { AppData, PartyBill, PartyPayment, Sale, StockItem, WithId } from "./types";
 import { addMonths, daysInMonth, fromISO, fyStart, monthKey, toISO } from "./format";
 import { categories, costFor, LOW_STOCK_THRESHOLD, stockLines } from "./calcStock";
 
 export const saleAmount = (s: Sale) => (Number(s.qty) || 0) * (Number(s.price) || 0);
 
-export function saleCost(d: AppData, s: Sale) {
-  const matchedStock = d.stock.find(
-    (st) =>
-      st.category === s.category &&
-      st.product === s.product &&
-      (!s.size || !st.size || st.size === s.size)
+function buildStockLookup(stock: WithId<StockItem>[]) {
+  const byExact = new Map<string, WithId<StockItem>>();
+  const byProduct = new Map<string, WithId<StockItem>>();
+  for (const st of stock) {
+    const exactKey = `${st.category}||${st.product}||${st.size || ""}`;
+    const prodKey = `${st.category}||${st.product}||`;
+    if (!byExact.has(exactKey)) byExact.set(exactKey, st);
+    if (!byProduct.has(prodKey)) byProduct.set(prodKey, st);
+  }
+  return { byExact, byProduct };
+}
+
+function findMatchedStock(
+  lookup: ReturnType<typeof buildStockLookup>,
+  s: Sale
+) {
+  return (
+    lookup.byExact.get(`${s.category}||${s.product}||${s.size || ""}`) ??
+    lookup.byProduct.get(`${s.category}||${s.product}||`)
   );
+}
+
+export function saleCost(d: AppData, s: Sale) {
+  const lookup = buildStockLookup(d.stock);
+  const matchedStock = findMatchedStock(lookup, s);
   const saleMrp = Number(s.mrpPrice ?? (s as { mrp?: number }).mrp ?? 0);
   const stockMrp = Number(matchedStock?.mrp ?? 0);
   const mrp = saleMrp > 0 ? saleMrp : stockMrp;
@@ -230,6 +248,7 @@ export function productProfitRows(
   to: string
 ): ProductProfitRow[] {
   const ss = d.sales.filter((s) => inRange(s.date, from, to));
+  const lookup = buildStockLookup(d.stock);
   const map = new Map<
     string,
     {
@@ -246,12 +265,7 @@ export function productProfitRows(
   >();
 
   for (const s of ss) {
-    const matchedStock = d.stock.find(
-      (st) =>
-        st.category === s.category &&
-        st.product === s.product &&
-        (!s.size || !st.size || st.size === s.size)
-    );
+    const matchedStock = findMatchedStock(lookup, s);
     const saleMrp = Number(s.mrpPrice ?? (s as { mrp?: number }).mrp ?? 0);
     const stockMrp = Number(matchedStock?.mrp ?? 0);
     const mrp = saleMrp > 0 ? saleMrp : stockMrp;

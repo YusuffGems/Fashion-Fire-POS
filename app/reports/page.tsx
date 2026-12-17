@@ -1,7 +1,7 @@
 "use client";
 import { Calendar, FileStack, IndianRupee, MessageCircle, Package, Share2, TrendingUp } from "lucide-react";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { DataGate } from "@/components/ui/DataGate";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Card, Stat } from "@/components/ui/Card";
@@ -31,17 +31,17 @@ const VALID_MODES: ExtendedMode[] = ["sales", "profit", "product", "combined"];
 function ReportTable({ t }: { t: T }) {
   const numCols = new Set(t.numeric ?? []);
   return (
-    <div className="-mx-4 overflow-x-auto sm:mx-0">
-      <table className="w-full min-w-max border-separate border-spacing-0 text-sm">
+    <div className="-mx-4 overflow-x-auto touch-pan-x sm:mx-0">
+      <table className="w-full min-w-max border-collapse text-sm">
         <thead>
           <tr>
             {t.head.map((h, i) => (
               <th
                 key={h}
                 className={cn(
-                  "sticky top-0 bg-zinc-100 px-3 py-2 text-[11px] font-semibold uppercase text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300",
+                  "bg-zinc-100 px-3 py-2 text-[11px] font-semibold uppercase text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300",
                   numCols.has(i) ? "text-right" : "text-left",
-                  i === 0 && "left-0 z-10 pl-4 sm:pl-3"
+                  i === 0 && "pl-4 sm:pl-3"
                 )}
               >
                 {h}
@@ -56,7 +56,6 @@ function ReportTable({ t }: { t: T }) {
               <tr
                 key={ri}
                 className={cn(
-                  "transition-colors hover:bg-brand-50/40 dark:hover:bg-brand-950/20",
                   empty ? "text-zinc-400 dark:text-zinc-600" : "bg-white font-medium dark:bg-zinc-900"
                 )}
               >
@@ -67,7 +66,7 @@ function ReportTable({ t }: { t: T }) {
                       "border-b border-zinc-100 px-3 py-2.5 dark:border-zinc-800",
                       numCols.has(i) && "text-right tabular",
                       !empty && i === 2 && "font-bold text-zinc-900 dark:text-white",
-                      i === 0 && "sticky left-0 bg-inherit pl-4 sm:pl-3"
+                      i === 0 && "pl-4 sm:pl-3"
                     )}
                   >
                     {c}
@@ -86,7 +85,7 @@ function ReportTable({ t }: { t: T }) {
                   className={cn(
                     "bg-brand-50 px-3 py-2.5 font-bold dark:bg-brand-900/30",
                     numCols.has(i) && "text-right tabular",
-                    i === 0 && "sticky left-0 pl-4 sm:pl-3"
+                    i === 0 && "pl-4 sm:pl-3"
                   )}
                 >
                   {c}
@@ -178,7 +177,9 @@ function buildSingleDayReport(data: AppData, dateStr: string, mode: ExtendedMode
 
 function Reports({ data }: { data: AppData }) {
   const searchParams = useSearchParams();
-  const shop = getShopProfile(data);
+  const shop = useMemo(() => getShopProfile(data), [data]);
+  const today = useMemo(() => todayISO(), []);
+  const currentMon = useMemo(() => currentMonth(), []);
 
   const initialView = (searchParams.get("view") as ExtendedMode) || "sales";
   const initialPeriod = (searchParams.get("period") as "daily" | "weekly" | "monthly" | "custom") || "daily";
@@ -189,10 +190,10 @@ function Reports({ data }: { data: AppData }) {
   const [tab, setTab] = useState<"daily" | "weekly" | "monthly" | "custom">(
     ["daily", "weekly", "monthly", "custom"].includes(initialPeriod) ? initialPeriod : "daily"
   );
-  const [selectedDay, setSelectedDay] = useState<string>(todayISO());
-  const [month, setMonth] = useState(currentMonth());
-  const [fromDate, setFromDate] = useState(`${currentMonth()}-01`);
-  const [toDate, setToDate] = useState(todayISO());
+  const [selectedDay, setSelectedDay] = useState<string>(today);
+  const [month, setMonth] = useState(currentMon);
+  const [fromDate, setFromDate] = useState(`${currentMon}-01`);
+  const [toDate, setToDate] = useState(today);
 
   useEffect(() => {
     const v = searchParams.get("view") as ExtendedMode | null;
@@ -201,35 +202,38 @@ function Reports({ data }: { data: AppData }) {
     if (p && ["daily", "weekly", "monthly", "custom"].includes(p)) setTab(p);
   }, [searchParams]);
 
-  const [f, to] =
-    tab === "daily"
-      ? [selectedDay || todayISO(), selectedDay || todayISO()]
-      : tab === "custom"
-      ? [fromDate, toDate]
-      : monthRange(month);
+  const [f, to] = useMemo(
+    () =>
+      tab === "daily"
+        ? [selectedDay || today, selectedDay || today]
+        : tab === "custom"
+        ? [fromDate, toDate]
+        : monthRange(month),
+    [tab, selectedDay, today, fromDate, toDate, month]
+  );
 
   const baseMode: BaseReportMode = mode === "product" ? "profit" : mode;
-  const isSingleCustomDate = tab === "custom" && fromDate && toDate && fromDate === toDate;
+  const isSingleCustomDate = Boolean(tab === "custom" && fromDate && toDate && fromDate === toDate);
 
-  const t: T =
-    tab === "daily"
-      ? buildSingleDayReport(data, selectedDay || todayISO(), baseMode)
-      : tab === "weekly"
-      ? weeklyTable(data, month, baseMode)
-      : tab === "monthly"
-      ? monthlyTable(data, month, baseMode)
-      : isSingleCustomDate
-      ? buildSingleDayReport(data, fromDate, baseMode)
-      : customTable(data, fromDate, toDate, baseMode);
+  const t: T = useMemo(() => {
+    if (tab === "daily") return buildSingleDayReport(data, selectedDay || today, baseMode);
+    if (tab === "weekly") return weeklyTable(data, month, baseMode);
+    if (tab === "monthly") return monthlyTable(data, month, baseMode);
+    if (isSingleCustomDate) return buildSingleDayReport(data, fromDate, baseMode);
+    return customTable(data, fromDate, toDate, baseMode);
+  }, [data, tab, selectedDay, today, month, fromDate, toDate, baseMode, isSingleCustomDate]);
 
-  const productTableData: T = {
-    ...productProfitTable(data, f, to),
-    numeric: [3, 4, 5, 6, 7, 8, 9],
-  };
+  const productTableData: T = useMemo(
+    () => ({
+      ...productProfitTable(data, f, to),
+      numeric: [3, 4, 5, 6, 7, 8, 9],
+    }),
+    [data, f, to]
+  );
 
   const activeTable: T = mode === "product" ? productTableData : t;
-  const m = metrics(data, f, to);
-  const todayStats = metrics(data, todayISO(), todayISO());
+  const m = useMemo(() => metrics(data, f, to), [data, f, to]);
+  const todayStats = useMemo(() => metrics(data, today, today), [data, today]);
 
   const fileBase = `fashion-fire-${mode}-${tab}-report`;
 
@@ -296,10 +300,10 @@ function Reports({ data }: { data: AppData }) {
           type="button"
           onClick={() => setMode("sales")}
           className={cn(
-            "flex items-center justify-center gap-2 rounded-2xl p-3 text-sm font-bold ring-1 transition",
+            "flex items-center justify-center gap-2 rounded-2xl p-3 text-sm font-bold ring-1",
             mode === "sales"
-              ? "bg-brand-600 text-white ring-brand-600 shadow-sm"
-              : "bg-white text-zinc-700 ring-zinc-200 hover:bg-zinc-50 dark:bg-zinc-900 dark:text-zinc-200 dark:ring-zinc-800"
+              ? "bg-brand-600 text-white ring-brand-600"
+              : "bg-white text-zinc-700 ring-zinc-200 dark:bg-zinc-900 dark:text-zinc-200 dark:ring-zinc-800"
           )}
         >
           <IndianRupee size={17} /> Sales Flow
@@ -308,10 +312,10 @@ function Reports({ data }: { data: AppData }) {
           type="button"
           onClick={() => setMode("profit")}
           className={cn(
-            "flex items-center justify-center gap-2 rounded-2xl p-3 text-sm font-bold ring-1 transition",
+            "flex items-center justify-center gap-2 rounded-2xl p-3 text-sm font-bold ring-1",
             mode === "profit"
-              ? "bg-emerald-600 text-white ring-emerald-600 shadow-sm"
-              : "bg-white text-zinc-700 ring-zinc-200 hover:bg-zinc-50 dark:bg-zinc-900 dark:text-zinc-200 dark:ring-zinc-800"
+              ? "bg-emerald-600 text-white ring-emerald-600"
+              : "bg-white text-zinc-700 ring-zinc-200 dark:bg-zinc-900 dark:text-zinc-200 dark:ring-zinc-800"
           )}
         >
           <TrendingUp size={17} /> Profit Flow
@@ -320,10 +324,10 @@ function Reports({ data }: { data: AppData }) {
           type="button"
           onClick={() => setMode("product")}
           className={cn(
-            "flex items-center justify-center gap-2 rounded-2xl p-3 text-sm font-bold ring-1 transition",
+            "flex items-center justify-center gap-2 rounded-2xl p-3 text-sm font-bold ring-1",
             mode === "product"
-              ? "bg-indigo-600 text-white ring-indigo-600 shadow-sm"
-              : "bg-white text-zinc-700 ring-zinc-200 hover:bg-zinc-50 dark:bg-zinc-900 dark:text-zinc-200 dark:ring-zinc-800"
+              ? "bg-indigo-600 text-white ring-indigo-600"
+              : "bg-white text-zinc-700 ring-zinc-200 dark:bg-zinc-900 dark:text-zinc-200 dark:ring-zinc-800"
           )}
         >
           <Package size={17} /> Product Profit
@@ -332,10 +336,10 @@ function Reports({ data }: { data: AppData }) {
           type="button"
           onClick={() => setMode("combined")}
           className={cn(
-            "flex items-center justify-center gap-2 rounded-2xl p-3 text-sm font-bold ring-1 transition",
+            "flex items-center justify-center gap-2 rounded-2xl p-3 text-sm font-bold ring-1",
             mode === "combined"
-              ? "bg-zinc-900 text-white ring-zinc-900 shadow-sm dark:bg-zinc-100 dark:text-zinc-900"
-              : "bg-white text-zinc-700 ring-zinc-200 hover:bg-zinc-50 dark:bg-zinc-900 dark:text-zinc-200 dark:ring-zinc-800"
+              ? "bg-zinc-900 text-white ring-zinc-900 dark:bg-zinc-100 dark:text-zinc-900"
+              : "bg-white text-zinc-700 ring-zinc-200 dark:bg-zinc-900 dark:text-zinc-200 dark:ring-zinc-800"
           )}
         >
           All Combined
@@ -378,11 +382,11 @@ function Reports({ data }: { data: AppData }) {
               size="sm"
               variant="secondary"
               onClick={() => {
-                setSelectedDay(todayISO());
-                setMonth(currentMonth());
+                setSelectedDay(today);
+                setMonth(currentMon);
               }}
             >
-              Today ({prettyDate(todayISO())})
+              Today ({prettyDate(today)})
             </Button>
             <Button
               size="sm"
@@ -416,8 +420,8 @@ function Reports({ data }: { data: AppData }) {
               size="sm"
               variant="secondary"
               onClick={() => {
-                setFromDate(todayISO());
-                setToDate(todayISO());
+                setFromDate(today);
+                setToDate(today);
               }}
             >
               Single Day (Today)
@@ -426,7 +430,7 @@ function Reports({ data }: { data: AppData }) {
               size="sm"
               variant="secondary"
               onClick={() => {
-                setToDate(fromDate || todayISO());
+                setToDate(fromDate || today);
               }}
             >
               Match Single Date
@@ -438,7 +442,7 @@ function Reports({ data }: { data: AppData }) {
                 const d = new Date();
                 d.setDate(d.getDate() - 6);
                 setFromDate(d.toISOString().slice(0, 10));
-                setToDate(todayISO());
+                setToDate(today);
               }}
             >
               Last 7 Days
@@ -447,8 +451,8 @@ function Reports({ data }: { data: AppData }) {
               size="sm"
               variant="secondary"
               onClick={() => {
-                setFromDate(`${currentMonth()}-01`);
-                setToDate(todayISO());
+                setFromDate(`${currentMon}-01`);
+                setToDate(today);
               }}
             >
               This Month
@@ -462,7 +466,7 @@ function Reports({ data }: { data: AppData }) {
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <MonthPicker value={month} onChange={setMonth} label={tab === "monthly" ? fyLabel(month) : prettyMonth(month)} />
           <div className="text-xs text-zinc-500">
-            Today ({prettyDate(todayISO())}):{" "}
+            Today ({prettyDate(today)}):{" "}
             {mode === "profit" || mode === "product" ? (
               <b className="text-emerald-600 dark:text-emerald-400">Net Profit {money(todayStats.netProfit)}</b>
             ) : (
