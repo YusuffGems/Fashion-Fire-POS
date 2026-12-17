@@ -1,5 +1,5 @@
 "use client";
-import { Calendar, FileStack, IndianRupee, MessageCircle, Share2, TrendingUp } from "lucide-react";
+import { Calendar, FileStack, IndianRupee, MessageCircle, Package, Share2, TrendingUp } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { DataGate } from "@/components/ui/DataGate";
@@ -16,13 +16,17 @@ import {
   dailyTable,
   monthlyTable,
   weeklyTable,
-  type ReportMode,
+  type ReportMode as BaseReportMode,
 } from "@/components/reports/reportTables";
+import { productProfitTable } from "@/components/reports/productProfitTable";
 import { metrics, monthRange, stockLines, type Metrics } from "@/lib/calc";
 import { downloadExcel, type Table as T } from "@/lib/export";
 import { shareReportOnWhatsApp, shareReportPDF } from "@/lib/reportShare";
 import { currentMonth, dayName, fyLabel, getShopProfile, money, num, prettyDate, prettyMonth, todayISO } from "@/lib/format";
 import type { AppData } from "@/lib/types";
+
+type ExtendedMode = BaseReportMode | "product";
+const VALID_MODES: ExtendedMode[] = ["sales", "profit", "product", "combined"];
 
 function ReportTable({ t }: { t: T }) {
   const numCols = new Set(t.numeric ?? []);
@@ -96,12 +100,13 @@ function ReportTable({ t }: { t: T }) {
   );
 }
 
-function buildSingleDayReport(data: AppData, dateStr: string, mode: ReportMode): T {
+function buildSingleDayReport(data: AppData, dateStr: string, mode: ExtendedMode): T {
   const m: Metrics = metrics(data, dateStr, dateStr);
   const labelDate = prettyDate(dateStr);
   const dName = dayName(dateStr);
+  const baseMode: BaseReportMode = mode === "product" ? "profit" : mode;
 
-  if (mode === "sales") {
+  if (baseMode === "sales") {
     return {
       title: `Single Day Sales Report — ${labelDate} (${dName})`,
       subtitle: `Sales summary for ${labelDate}`,
@@ -124,7 +129,7 @@ function buildSingleDayReport(data: AppData, dateStr: string, mode: ReportMode):
     };
   }
 
-  if (mode === "profit") {
+  if (baseMode === "profit") {
     const margin = m.sales > 0 ? `${Math.round((m.netProfit / m.sales) * 100)}%` : "0%";
     return {
       title: `Single Day Profit Report — ${labelDate} (${dName})`,
@@ -175,11 +180,11 @@ function Reports({ data }: { data: AppData }) {
   const searchParams = useSearchParams();
   const shop = getShopProfile(data);
 
-  const initialView = (searchParams.get("view") as ReportMode) || "sales";
+  const initialView = (searchParams.get("view") as ExtendedMode) || "sales";
   const initialPeriod = (searchParams.get("period") as "daily" | "weekly" | "monthly" | "custom") || "daily";
 
-  const [mode, setMode] = useState<ReportMode>(
-    ["sales", "profit", "combined"].includes(initialView) ? initialView : "sales"
+  const [mode, setMode] = useState<ExtendedMode>(
+    VALID_MODES.includes(initialView) ? initialView : "sales"
   );
   const [tab, setTab] = useState<"daily" | "weekly" | "monthly" | "custom">(
     ["daily", "weekly", "monthly", "custom"].includes(initialPeriod) ? initialPeriod : "daily"
@@ -190,24 +195,11 @@ function Reports({ data }: { data: AppData }) {
   const [toDate, setToDate] = useState(todayISO());
 
   useEffect(() => {
-    const v = searchParams.get("view") as ReportMode | null;
+    const v = searchParams.get("view") as ExtendedMode | null;
     const p = searchParams.get("period") as "daily" | "weekly" | "monthly" | "custom" | null;
-    if (v && ["sales", "profit", "combined"].includes(v)) setMode(v);
+    if (v && VALID_MODES.includes(v)) setMode(v);
     if (p && ["daily", "weekly", "monthly", "custom"].includes(p)) setTab(p);
   }, [searchParams]);
-
-  const isSingleCustomDate = tab === "custom" && fromDate && toDate && fromDate === toDate;
-
-  const t: T =
-    tab === "daily"
-      ? buildSingleDayReport(data, selectedDay || todayISO(), mode)
-      : tab === "weekly"
-      ? weeklyTable(data, month, mode)
-      : tab === "monthly"
-      ? monthlyTable(data, month, mode)
-      : isSingleCustomDate
-      ? buildSingleDayReport(data, fromDate, mode)
-      : customTable(data, fromDate, toDate, mode);
 
   const [f, to] =
     tab === "daily"
@@ -215,6 +207,27 @@ function Reports({ data }: { data: AppData }) {
       : tab === "custom"
       ? [fromDate, toDate]
       : monthRange(month);
+
+  const baseMode: BaseReportMode = mode === "product" ? "profit" : mode;
+  const isSingleCustomDate = tab === "custom" && fromDate && toDate && fromDate === toDate;
+
+  const t: T =
+    tab === "daily"
+      ? buildSingleDayReport(data, selectedDay || todayISO(), baseMode)
+      : tab === "weekly"
+      ? weeklyTable(data, month, baseMode)
+      : tab === "monthly"
+      ? monthlyTable(data, month, baseMode)
+      : isSingleCustomDate
+      ? buildSingleDayReport(data, fromDate, baseMode)
+      : customTable(data, fromDate, toDate, baseMode);
+
+  const productTableData: T = {
+    ...productProfitTable(data, f, to),
+    numeric: [3, 4, 5, 6, 7, 8, 9],
+  };
+
+  const activeTable: T = mode === "product" ? productTableData : t;
   const m = metrics(data, f, to);
   const todayStats = metrics(data, todayISO(), todayISO());
 
@@ -226,6 +239,7 @@ function Reports({ data }: { data: AppData }) {
       [
         dailyTable(data, month, "sales"),
         dailyTable(data, month, "profit"),
+        productProfitTable(data, ...monthRange(month), prettyMonth(month)),
         weeklyTable(data, month, "sales"),
         weeklyTable(data, month, "profit"),
         monthlyTable(data, month, "combined"),
@@ -246,6 +260,8 @@ function Reports({ data }: { data: AppData }) {
         title={
           mode === "sales"
             ? "Sales Report Flow (Daily / Weekly / Monthly / Custom)"
+            : mode === "product"
+            ? "Product-Wise Profit Report (Daily / Weekly / Monthly / Custom)"
             : mode === "profit"
             ? "Profit Report Flow (Daily / Weekly / Monthly / Custom)"
             : "Combined Sales & Profit Reports"
@@ -256,18 +272,18 @@ function Reports({ data }: { data: AppData }) {
             <Button
               size="sm"
               className="bg-emerald-600 text-white hover:bg-emerald-700"
-              onClick={() => shareReportOnWhatsApp(t, shop)}
+              onClick={() => shareReportOnWhatsApp(activeTable, shop)}
             >
               <MessageCircle size={15} /> Share WhatsApp
             </Button>
             <Button
               size="sm"
               variant="secondary"
-              onClick={() => shareReportPDF(t, shop, fileBase, true)}
+              onClick={() => shareReportPDF(activeTable, shop, fileBase, true)}
             >
               <Share2 size={15} /> Share PDF
             </Button>
-            <ExportButtons build={() => [t]} fileName={fileBase} landscape />
+            <ExportButtons build={() => [activeTable]} fileName={fileBase} landscape />
             <Button size="sm" variant="secondary" onClick={fullPack}>
               <FileStack size={15} /> Full Pack
             </Button>
@@ -275,7 +291,7 @@ function Reports({ data }: { data: AppData }) {
         }
       />
 
-      <div className="mb-3 grid grid-cols-3 gap-2">
+      <div className="mb-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
         <button
           type="button"
           onClick={() => setMode("sales")}
@@ -302,6 +318,18 @@ function Reports({ data }: { data: AppData }) {
         </button>
         <button
           type="button"
+          onClick={() => setMode("product")}
+          className={cn(
+            "flex items-center justify-center gap-2 rounded-2xl p-3 text-sm font-bold ring-1 transition",
+            mode === "product"
+              ? "bg-indigo-600 text-white ring-indigo-600 shadow-sm"
+              : "bg-white text-zinc-700 ring-zinc-200 hover:bg-zinc-50 dark:bg-zinc-900 dark:text-zinc-200 dark:ring-zinc-800"
+          )}
+        >
+          <Package size={17} /> Product Profit
+        </button>
+        <button
+          type="button"
           onClick={() => setMode("combined")}
           className={cn(
             "flex items-center justify-center gap-2 rounded-2xl p-3 text-sm font-bold ring-1 transition",
@@ -320,8 +348,8 @@ function Reports({ data }: { data: AppData }) {
           onChange={setTab}
           tabs={[
             { value: "daily", label: "Daily (Single Day)" },
-            { value: "weekly", label: mode === "profit" ? "Weekly Profit" : mode === "sales" ? "Weekly Sales" : "Weekly" },
-            { value: "monthly", label: mode === "profit" ? "Monthly Profit" : mode === "sales" ? "Monthly Sales" : "Monthly" },
+            { value: "weekly", label: mode === "profit" || mode === "product" ? "Weekly Profit" : mode === "sales" ? "Weekly Sales" : "Weekly" },
+            { value: "monthly", label: mode === "profit" || mode === "product" ? "Monthly Profit" : mode === "sales" ? "Monthly Sales" : "Monthly" },
             { value: "custom", label: "Custom / Single Date" },
           ]}
         />
@@ -359,14 +387,14 @@ function Reports({ data }: { data: AppData }) {
             <Button
               size="sm"
               className="bg-emerald-600 text-white hover:bg-emerald-700"
-              onClick={() => shareReportOnWhatsApp(t, shop)}
+              onClick={() => shareReportOnWhatsApp(activeTable, shop)}
             >
               <MessageCircle size={14} /> Send Single Day WhatsApp
             </Button>
             <Button
               size="sm"
               variant="secondary"
-              onClick={() => shareReportPDF(t, shop, `${fileBase}-${selectedDay}`, true)}
+              onClick={() => shareReportPDF(activeTable, shop, `${fileBase}-${selectedDay}`, true)}
             >
               <Share2 size={14} /> Share Day PDF
             </Button>
@@ -435,7 +463,7 @@ function Reports({ data }: { data: AppData }) {
           <MonthPicker value={month} onChange={setMonth} label={tab === "monthly" ? fyLabel(month) : prettyMonth(month)} />
           <div className="text-xs text-zinc-500">
             Today ({prettyDate(todayISO())}):{" "}
-            {mode === "profit" ? (
+            {mode === "profit" || mode === "product" ? (
               <b className="text-emerald-600 dark:text-emerald-400">Net Profit {money(todayStats.netProfit)}</b>
             ) : (
               <b className="text-brand-600 dark:text-brand-400">Sales {money(todayStats.sales)}</b>
@@ -455,7 +483,7 @@ function Reports({ data }: { data: AppData }) {
         </div>
       )}
 
-      {tab !== "monthly" && mode === "profit" && (
+      {tab !== "monthly" && (mode === "profit" || mode === "product") && (
         <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
           <Stat label="Total Revenue" value={money(m.sales)} hint={`${num(m.pcs)} pcs sold`} />
           <Stat label="Gross Product Profit" value={money(m.grossProfit)} tone="good" />
@@ -487,19 +515,19 @@ function Reports({ data }: { data: AppData }) {
       )}
 
       <Card
-        title={t.title}
+        title={activeTable.title}
         action={
           <div className="flex items-center gap-1.5">
             <button
               type="button"
-              onClick={() => shareReportOnWhatsApp(t, shop)}
+              onClick={() => shareReportOnWhatsApp(activeTable, shop)}
               className="inline-flex h-8 items-center gap-1 rounded-lg bg-emerald-50 px-2.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950 dark:text-emerald-300"
             >
               <MessageCircle size={13} /> WhatsApp
             </button>
             <button
               type="button"
-              onClick={() => shareReportPDF(t, shop, fileBase, true)}
+              onClick={() => shareReportPDF(activeTable, shop, fileBase, true)}
               className="inline-flex h-8 items-center gap-1 rounded-lg bg-brand-50 px-2.5 text-xs font-semibold text-brand-700 hover:bg-brand-100 dark:bg-brand-900/30 dark:text-brand-300"
             >
               <Share2 size={13} /> Share PDF
@@ -507,8 +535,8 @@ function Reports({ data }: { data: AppData }) {
           </div>
         }
       >
-        {t.subtitle && <p className="-mt-2 mb-3 text-xs text-zinc-500">{t.subtitle}</p>}
-        <ReportTable t={t} />
+        {activeTable.subtitle && <p className="-mt-2 mb-3 text-xs text-zinc-500">{activeTable.subtitle}</p>}
+        <ReportTable t={activeTable} />
       </Card>
     </>
   );

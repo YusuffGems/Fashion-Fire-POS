@@ -210,3 +210,102 @@ export function partyMonthly(d: AppData, ym: string) {
     };
   });
 }
+
+export interface ProductProfitRow {
+  product: string;
+  category: string;
+  size: string;
+  qty: number;
+  mrp: number;
+  costPerPc: number;
+  avgSellPrice: number;
+  sales: number;
+  costTotal: number;
+  netProfit: number;
+}
+
+export function productProfitRows(
+  d: AppData,
+  from: string,
+  to: string
+): ProductProfitRow[] {
+  const ss = d.sales.filter((s) => inRange(s.date, from, to));
+  const map = new Map<
+    string,
+    {
+      product: string;
+      category: string;
+      size: string;
+      qty: number;
+      mrpSum: number;
+      mrpCount: number;
+      sales: number;
+      costTotal: number;
+      netProfit: number;
+    }
+  >();
+
+  for (const s of ss) {
+    const matchedStock = d.stock.find(
+      (st) =>
+        st.category === s.category &&
+        st.product === s.product &&
+        (!s.size || !st.size || st.size === s.size)
+    );
+    const saleMrp = Number(s.mrpPrice ?? (s as { mrp?: number }).mrp ?? 0);
+    const stockMrp = Number(matchedStock?.mrp ?? 0);
+    const mrp = saleMrp > 0 ? saleMrp : stockMrp;
+    const costPerPc =
+      mrp > 0
+        ? mrp / 2
+        : Number(s.costPerPc ?? costFor(d, s.category, s.product, s.size));
+
+    const qty = Number(s.qty) || 0;
+    const lineSales = saleAmount(s);
+    const lineCost = qty * costPerPc;
+    const lineProfit = lineSales - lineCost;
+
+    const key = `${s.category}||${s.product}||${s.size || "-"}`;
+    const cur = map.get(key) ?? {
+      product: s.product,
+      category: s.category,
+      size: s.size || "-",
+      qty: 0,
+      mrpSum: 0,
+      mrpCount: 0,
+      sales: 0,
+      costTotal: 0,
+      netProfit: 0,
+    };
+
+    cur.qty += qty;
+    if (mrp > 0) {
+      cur.mrpSum += mrp * qty;
+      cur.mrpCount += qty;
+    }
+    cur.sales += lineSales;
+    cur.costTotal += lineCost;
+    cur.netProfit += lineProfit;
+    map.set(key, cur);
+  }
+
+  return Array.from(map.values())
+    .map((r) => {
+      const avgMrp = r.mrpCount > 0 ? r.mrpSum / r.mrpCount : 0;
+      const costPerPc = r.qty > 0 ? r.costTotal / r.qty : 0;
+      const avgSellPrice = r.qty > 0 ? r.sales / r.qty : 0;
+      return {
+        product: r.product,
+        category: r.category,
+        size: r.size,
+        qty: r.qty,
+        mrp: avgMrp,
+        costPerPc,
+        avgSellPrice,
+        sales: r.sales,
+        costTotal: r.costTotal,
+        netProfit: r.netProfit,
+      };
+    })
+    .sort((a, b) => b.netProfit - a.netProfit);
+}
